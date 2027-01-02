@@ -27,12 +27,12 @@ dialog{background:#1b191e;color:var(--text);border:1px solid var(--line);width:m
 <section class="product" aria-labelledby="product-title">
 <div class="gallery" aria-label="Galería de fotografías">
 <div class="thumbs" role="group" aria-label="Seleccionar fotografía">
-<button class="thumb" type="button" data-index="0" aria-pressed="true" aria-label="Vista frontal"><img src="kabuto-frontal.webp.png" alt=""></button>
-<button class="thumb" type="button" data-index="1" aria-pressed="false" aria-label="Vista trasera"><img src="kabuto-trasera.webp.png" alt=""></button>
+<button class="thumb" type="button" data-index="0" aria-pressed="true" aria-label="Vista trasera"><img src="kabuto-frontal.webp.png" alt=""></button>
+<button class="thumb" type="button" data-index="1" aria-pressed="false" aria-label="Vista frontal"><img src="kabuto-trasera.webp.png" alt=""></button>
 <button class="thumb" type="button" data-index="2" aria-pressed="false" aria-label="Vista completa"><img src="kabuto-completo.webp.png" alt=""></button>
 </div>
-<div class="main-photo"><button type="button" class="image-button" id="open-photo" aria-label="Ampliar fotografía"><img id="main-image" src="kabuto-frontal.webp.png" alt="Polera Kabuto no Ryu, vista frontal"></button><button type="button" class="arrow prev" aria-label="Foto anterior">‹</button><button type="button" class="arrow next" aria-label="Foto siguiente">›</button><span class="counter" id="counter" aria-live="polite">01 / 03</span><button class="zoom" id="zoom" type="button">Ampliar +</button></div>
-<p class="caption" id="caption" aria-live="polite">Vista frontal</p>
+<div class="main-photo"><button type="button" class="image-button" id="open-photo" aria-label="Ampliar fotografía"><img id="main-image" src="kabuto-frontal.webp.png" alt="Polera Kabuto no Ryu, vista trasera"></button><button type="button" class="arrow prev" aria-label="Foto anterior">‹</button><button type="button" class="arrow next" aria-label="Foto siguiente">›</button><span class="counter" id="counter" aria-live="polite">01 / 03</span><button class="zoom" id="zoom" type="button">Ampliar +</button></div>
+<p class="caption" id="caption" aria-live="polite">Vista trasera</p>
 </div>
 <div class="details">
 <p class="eyebrow">DARK ART / Arte independiente chileno</p><h1 id="product-title">KABUTO NO RYU<span style="color:var(--purple)">.</span></h1><p class="artist">Ilustración por Francisco «Chansik» Salinas</p><p class="price">$20.000 <small>CLP</small></p>
@@ -52,7 +52,7 @@ dialog{background:#1b191e;color:var(--text);border:1px solid var(--line);width:m
 <dialog id="guide-dialog" aria-labelledby="guide-title"><div class="dialog-head"><strong id="guide-title">Guía de tallas · Poleras</strong><form method="dialog"><button aria-label="Cerrar guía">×</button></form></div><img class="dialog-image" src="tabla-tallas-poleras.jpg" alt="Tabla de medidas de polera manga corta: ancho y largo por talla en centímetros" loading="lazy"><p style="text-align:center;margin-top:10px"><a class="text-button" href="tabla-tallas-poleras.jpg" target="_blank" rel="noopener">Abrir tabla en tamaño completo ↗</a></p></dialog>
 <script>
 'use strict';
-const photos=[{src:'kabuto-frontal.webp.png',label:'Vista frontal'},{src:'kabuto-trasera.webp.png',label:'Vista trasera'},{src:'kabuto-completo.webp.png',label:'Vista completa'}];
+const photos=[{src:'kabuto-frontal.webp.png',label:'Vista trasera'},{src:'kabuto-trasera.webp.png',label:'Vista frontal'},{src:'kabuto-completo.webp.png',label:'Vista completa'}];
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const photoDialog=$('#photo-dialog'),guideDialog=$('#guide-dialog');let current=0,size='',quantity=1;const price=20000, money=n=>'$'+new Intl.NumberFormat('es-CL').format(n);
 function show(i){current=(i+photos.length)%photos.length;const p=photos[current];$('#main-image').src=p.src;$('#main-image').alt='Polera Kabuto no Ryu, '+p.label.toLowerCase();$('#dialog-photo').src=p.src;$('#dialog-photo').alt=$('#main-image').alt;$('#caption').textContent=p.label;$('#counter').textContent=String(current+1).padStart(2,'0')+' / 03';$$('.thumb').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===current)))}
