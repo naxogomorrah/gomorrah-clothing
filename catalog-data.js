@@ -217,7 +217,7 @@ window.GOMORRAH_PRODUCTS = [
     "section": "coleccion",
     "type": "poleron",
     "price": 35000,
-    "description": "Polerón negro con capucha de la colección DARKWORKS I. Disponible solo a pedido, entrega en 5 días hábiles.",
+    "description": "Polerón negro con capucha de la colección DARKWORKS I. Disponible solo a pedido.",
     "photos": [
       [
         "cathedral.webp",
@@ -226,7 +226,7 @@ window.GOMORRAH_PRODUCTS = [
     ],
     "unavailable": [],
     "madeToOrder": true,
-    "lead": "Entrega en 5 días hábiles."
+    "lead": "Disponible para retiro o envío 5 días hábiles después de la compra."
   },
   {
     "slug": "nocturnal",
